@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumbleworks — a physics sandbox</title>
+<meta name="description" content="Crumbleworks is a physics sandbox game: build towers, ramps and pyramids from balls, crates and planks, then knock them down with a cannon and a bomb.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="brand"><span class="brand-mark">C</span><span><b>Crumbleworks</b><small>build it · knock it down</small></span></span>
+    <div class="hud">
+      <span class="hud-item">Bodies <b id="hud-bodies">0</b></span>
+      <span class="hud-item">Toppled <b id="hud-toppled">0</b></span>
+      <span class="hud-item" id="hud-state">Standing</span>
+    </div>
+  </div>
+  <div class="toolbar" role="toolbar" aria-label="Tools">
+    <button data-tool="grab" class="here">✥ Grab <kbd>1</kbd></button>
+    <button data-tool="ball">● Ball <kbd>2</kbd></button>
+    <button data-tool="crate">■ Crate <kbd>3</kbd></button>
+    <button data-tool="plank">▬ Plank <kbd>4</kbd></button>
+    <button data-tool="boulder">⬤ Boulder <kbd>5</kbd></button>
+    <button data-tool="cannon">➤ Cannon <kbd>6</kbd></button>
+    <button data-tool="bomb">✸ Bomb <kbd>7</kbd></button>
+    <button data-tool="erase">⌫ Erase <kbd>8</kbd></button>
+    <span class="spacer"></span>
+    <button id="btn-demolish" class="accent">Demolish the tower ➤</button>
+    <button id="btn-pause">Pause</button>
+    <button id="btn-reset">Rebuild</button>
+    <button id="btn-clear">Clear</button>
+  </div>
+  <div class="toolbar sub">
+    <label>Gravity <input id="gravity" type="range" min="0" max="3000" step="50" value="1500"> <b id="gravity-val">1500</b></label>
+    <span class="hint">Drag with the cannon to aim, release to fire. Grab any piece to move it. Everything you build can fall.</span>
+  </div>
+</header>
+
+<main>
+  <canvas id="stage" width="1280" height="720"></canvas>
+</main>
+
+<footer>
+  <div class="foot-in">Crumbleworks runs its own little rigid-body engine — every crate, plank and ball has mass, friction and a temper. The tower on the right took six floors of beams and planks; the Demolish button is the fastest way to find out how it was built.</div>
+</footer>
+
+<script src="/src/engine.js"></script>
+<script src="/src/bodies.js"></script>
+<script src="/src/render.js"></script>
+<script src="/src/input.js"></script>
+<script src="/src/main.js"></script>
+</body>
+</html>
